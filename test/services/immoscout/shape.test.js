@@ -67,6 +67,16 @@ describe('#immoscout shape parameter', () => {
     expect(toPolyline(shape)).toBe('_z{eIyia{@j}A{hFkEy~Nqf@}bCujB}{Me_Bn\\_w@liCtKt~H~mAjjHcRtmCyBbqDf@ePtTfsDl}@`jA');
   });
 
+  // ImmoScout separates multiple polygons with `;`. The previous polyline validation rejected
+  // this separator and passed the original base64 shape to the mobile API, resulting in a 500.
+  // This shape contains three drawn areas in Hamburg and should decode with all separators intact.
+
+  it('should decode a shape containing multiple polygons', () => {
+    const shape = 'b19uZklte2p8QHdCc0p7ZUB1a0E7e216ZUlrdXV8QGJvSGtvQnZsQW1tQXhpQG9pRHxBfXdGd2pAc3ZDYWZCc2JCY2RDZ3JAX2xHcUNhYUZieEN3Z0B_akRhW2NqQntEcnhEZlhkYURscUBufkJscEFgakJmeUJ0ZkE7dV9lZkl3c2F8QGBde1RsckB3fUJ9QG1qQX1hQ2V7SmN7QGd6QWV0Q2N2QGd2QGpQcUxuaEB_XWBsQ3lEdGpFdkt0ZkBkVHZoQHp_QmhtRHZmQnRyQQ..';
+    const polyline = 'o_nfIm{j|@wBsJ{e@ukA;' + '{mzeIkuu|@boHkoBvlAmmAxi@oiD|A}wFwj@svCafBsbBcdCgr@_lGqCaaFbxCwg@~jDa[cjB{DrxDfXdaDlq@n~BlpA`jBfyBtfA;' + 'u_efIwsa|@`]{Tlr@w}B}@mjA}aCe{Jc{@gzAetCcv@gv@jPqLnh@~]`lCyDtjEvKtf@dTvh@z~BhmDvfBtrA';
+    expect(toPolyline(shape)).toBe(polyline);
+  });
+
   // The `-` counterpart never turned up in a sample, so base64url is tried behind ImmoScout's own
   // mapping rather than instead of it. Either way the decode has to be a polyline to be kept.
   it('should decode a base64url shape', () => {
